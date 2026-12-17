@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>WireParty</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cdf06a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230b0d10'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">WireParty</span>
+    <span class="brand-slot" id="brand-slot"></span>
+  </div>
+  <div class="topbar-right">
+    <button class="conn" id="conn" type="button" title="Server status">
+      <i aria-hidden="true"></i><span id="conn-text">Not set up</span>
+    </button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to light mode" title="Light mode">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path>
+      </svg>
+    </button>
+    <button class="icon-btn" id="settings-btn" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.1"></circle>
+        <path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a1.9 1.9 0 1 1-2.69 2.69l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.9 1.9 0 1 1-2.69-2.69l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H3a1.9 1.9 0 1 1 0-3.8h.1a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a1.9 1.9 0 1 1 2.69-2.69l.06.06a1.6 1.6 0 0 0 1.77.32H9a1.6 1.6 0 0 0 .97-1.47V3a1.9 1.9 0 1 1 3.8 0v.1a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.9 1.9 0 1 1 2.69 2.69l-.06.06a1.6 1.6 0 0 0-.32 1.77V9a1.6 1.6 0 0 0 1.47.97H21a1.9 1.9 0 1 1 0 3.8h-.1a1.6 1.6 0 0 0-1.5.97z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="app" class="app"></main>
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<!-- The framework, straight from jsDelivr. Pin a tag (@0.6.1) instead of @main
+     if you never want a push to change what this page loads. -->
+<script>
+(function () {
+  // ?v= is only there to stop a browser running a copy it cached days ago
+  var SRC = 'https://cdn.jsdelivr.net/gh/crosmakesgames/wirestringjs@main/wirestring.js?v=13';
+
+  function load(src, done) {
+    var el = document.createElement('script');
+    el.src = src;
+    el.async = false;
+    el.onload = function () { done(true); };
+    el.onerror = function () { done(false); };
+    document.head.appendChild(el);
+  }
+
+  function boot() {
+    // the stamp is what stops a browser holding an old copy of a game file for
+    // the four hours the host caches it for
+    var stamp = '?v=13';
+    var files = [
+      'games/pieces.js' + stamp,
+      'games/pool.js' + stamp,
+      'games/hexchess.js' + stamp,
+      'games/minichess.js' + stamp,
+      'games/draftchess.js' + stamp,
+      'games/telephone.js' + stamp,
+      'app.js' + stamp
+    ];
+    (function step() {
+      if (!files.length) return;
+      load(files.shift(), step);
+    })();
+  }
+
+  function fail() {
+    var app = document.getElementById('app');
+    if (!app) return;
+    app.innerHTML =
+      '<div class="boot-fail">' +
+        '<h2>wirestring.js did not load</h2>' +
+        '<p>This page loads the framework from <code>' + SRC + '</code> and got ' +
+          'nothing back. Check the network tab for that request.</p>' +
+        '<p>If you have just pushed, jsDelivr may still be serving the old copy. ' +
+          'Purge it by opening <code>purge.jsdelivr.net/gh/crosmakesgames/' +
+          'wirestringjs@main/wirestring.js</code>.</p>' +
+      '</div>';
+  }
+
+  load(SRC, function (ok) {
+    if (ok && window.wirestring) boot();
+    else fail();
+  });
+})();
+</script>
+</body>
+</html>
